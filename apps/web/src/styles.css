@@ -196,6 +196,7 @@ label.stack { gap: 8px; }
 .schedule-calendar-weekdays, .schedule-calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
 .schedule-calendar-weekdays { margin-bottom: 8px; text-align: center; font-size: 12px; }
 .schedule-calendar-day { min-height: 56px; padding: 8px; position: relative; text-align: left; display: flex; align-items: flex-start; justify-content: flex-start; background: var(--surface-3); }
+.schedule-calendar-day.outside-month { color: var(--muted); }
 .schedule-calendar-day.today { background: var(--surface-2); }
 .schedule-calendar-day.selected { background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
 .schedule-calendar-day-number { font-size: 14px; line-height: 1.2; font-variant-numeric: tabular-nums; }

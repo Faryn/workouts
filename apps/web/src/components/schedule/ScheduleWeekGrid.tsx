@@ -35,11 +35,15 @@ export function ScheduleWeekGrid(props: {
           const ds = iso(d)
           const isToday = ds === today
           const isSelected = props.selectedDate === ds
+          const isOutsideMonth = d.getMonth() !== props.baseMonth.getMonth() || d.getFullYear() !== props.baseMonth.getFullYear()
           return (
             <button
               key={ds}
               onClick={() => props.setSelectedDate(ds)}
-              className={`schedule-calendar-day${isSelected ? ' selected' : ''}${isToday ? ' today' : ''}`}
+              aria-label={d.toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
+              aria-pressed={isSelected}
+              aria-current={isToday ? 'date' : undefined}
+              className={`schedule-calendar-day${isSelected ? ' selected' : ''}${isToday ? ' today' : ''}${isOutsideMonth ? ' outside-month' : ''}`}
               style={{ borderColor: isSelected ? 'var(--accent)' : isToday ? 'var(--accent-2)' : 'var(--border)' }}
             >
               <div className="schedule-calendar-day-number" style={{ fontWeight: isSelected ? 600 : 400 }}>{d.getDate()}</div>

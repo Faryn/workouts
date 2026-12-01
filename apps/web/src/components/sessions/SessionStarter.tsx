@@ -1,3 +1,4 @@
+import { iso } from '../../lib/date'
 type TemplateLite = { id: string; name: string }
 type ScheduledLite = { id: string; date: string; template_id: string; status: string }
 
@@ -33,7 +34,7 @@ export function SessionStarter(props: {
 
   const today = new Date()
   today.setHours(0, 0, 0, 0)
-  const todayIso = today.toISOString().slice(0, 10)
+  const todayIso = iso(today)
   const todaysWorkout = planned.find(item => item.date === todayIso) ?? null
   const nextWorkout = planned.find(item => item.date >= todayIso) ?? planned[0] ?? null
   const priorityWorkout = todaysWorkout ?? nextWorkout

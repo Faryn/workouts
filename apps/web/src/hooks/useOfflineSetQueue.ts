@@ -1,4 +1,4 @@
-import { useCallback, useEffect } from 'react'
+import { useCallback, useEffect, useRef } from 'react'
 
 import { api } from '../lib/api'
 import { ApiError } from '../lib/api/client'
@@ -30,6 +30,9 @@ export function useOfflineSetQueue(params: {
 }) {
   const { token, athleteId, onSynced } = params
   const queueKey = `pending-set-logs:${athleteId}`
+  const flushingRef = useRef(false)
+  const onSyncedRef = useRef(onSynced)
+  onSyncedRef.current = onSynced
 
   const setPendingLogs = useCallback((items: PendingSetLog[]) => {
     localStorage.setItem(queueKey, JSON.stringify(items))
@@ -42,12 +45,14 @@ export function useOfflineSetQueue(params: {
   }, [queueKey, setPendingLogs])
 
   const flushPendingLogs = useCallback(async () => {
-    if (!navigator.onLine) return
+    if (!navigator.onLine || flushingRef.current) return
 
     const pending = safeReadQueue(queueKey)
     if (!pending.length) return
 
+    flushingRef.current = true
     const remaining: PendingSetLog[] = []
+    try {
     for (const p of pending) {
       try {
         const latest = await api.getSession(token, p.session_id)
@@ -67,9 +72,13 @@ export function useOfflineSetQueue(params: {
       }
     }
 
-    setPendingLogs(remaining)
-    if (remaining.length === 0) onSynced?.()
-  }, [onSynced, queueKey, setPendingLogs, token])
+    const newlyQueued = safeReadQueue(queueKey).slice(pending.length)
+    setPendingLogs([...remaining, ...newlyQueued])
+    if (remaining.length === 0 && newlyQueued.length === 0) onSyncedRef.current?.()
+    } finally {
+      flushingRef.current = false
+    }
+  }, [queueKey, setPendingLogs, token])
 
   useEffect(() => {
     void flushPendingLogs()

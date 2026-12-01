@@ -154,3 +154,5 @@ See `docs/admin/deployment.md` for guardrails and restore verification.
 - `docs` – implementation and developer docs
 - `infra` – docker-compose and runtime container config
 - `.github/workflows` – CI
+
+Calendar month cells include accessible full-date labels, and offline session drafts and queued sets are protected during recovery.

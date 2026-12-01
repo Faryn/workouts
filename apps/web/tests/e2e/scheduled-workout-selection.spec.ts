@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test'
 
+test.use({ timezoneId: 'Europe/Berlin' })
+
 async function fulfillJson(route: any, body: unknown, methods = 'GET,POST,OPTIONS') {
   if (route.request().method() === 'OPTIONS') {
     await route.fulfill({
@@ -22,7 +24,8 @@ async function fulfillJson(route: any, body: unknown, methods = 'GET,POST,OPTION
 }
 
 test('today priority starts the clicked scheduled workout instead of stale selection', async ({ page }) => {
-  const today = new Date().toLocaleDateString('en-CA')
+  await page.clock.install({ time: new Date('2026-12-01T12:00:00Z') })
+  const today = '2026-12-01'
   let startedScheduledId: string | null = null
 
   await page.route('**://api.test/v1/auth/me**', route => fulfillJson(route, {

@@ -81,3 +81,6 @@
 - The session slice is intentionally split: `session_queries.py` now uses domain-local policy/summary serializers, while `session_commands.py` remains the reliability-focused mutation path for optimistic concurrency and stale-write protection.
 
 Calendar month grids show all weeks needed to cover the selected month.
+
+Calendar dates outside the selected month are muted; day controls expose full dates and selection state. Offline set replay is serialized, and in-progress backups survive initial loading.
+The planned-workout priority uses the local calendar date rather than UTC midnight, including in positive-offset time zones.

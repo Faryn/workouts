@@ -40,10 +40,8 @@ export function useActiveSessionBackup(params: {
   const backupKey = useMemo(() => `active-session-backup:${athleteId}`, [athleteId])
 
   useEffect(() => {
-    if (!session || session.status !== 'in_progress') {
-      clearBackup(backupKey)
-      return
-    }
+    // Null while the server session is loading must not erase a recoverable draft.
+    if (!session || session.status !== 'in_progress') return
     writeBackup(backupKey, {
       sessionId: session.id,
       draftValues,
