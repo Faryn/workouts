@@ -36,7 +36,9 @@ export function buildScheduleRange(baseMonth: Date) {
 
 export function buildVisibleWeeks(baseMonth: Date) {
   const start = weekStartMonday(new Date(baseMonth.getFullYear(), baseMonth.getMonth(), 1))
-  return Array.from({ length: 4 }, (_, weekIndex) => {
+  const lastDay = new Date(baseMonth.getFullYear(), baseMonth.getMonth() + 1, 0)
+  const weekCount = Math.ceil(((new Date(baseMonth.getFullYear(), baseMonth.getMonth(), 1).getDay() + 6) % 7 + lastDay.getDate()) / 7)
+  return Array.from({ length: weekCount }, (_, weekIndex) => {
     const weekStart = new Date(start)
     weekStart.setDate(start.getDate() + weekIndex * 7)
     return Array.from({ length: 7 }, (_, dayIndex) => {
